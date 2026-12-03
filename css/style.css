@@ -193,20 +193,25 @@ body.theme-dark .placeholder-note { color: #6a6a66; border-color: #3a3a36; }
   -webkit-user-select: none;
   background-size: cover;
   background-position: center;
-  /* Completely opt these cells out of the browser's own touch
-     handling. Two in-between attempts (`auto`, `pan-y`) both turned
-     into a race with the browser's compositor over who owns an
-     ambiguous touch, and that race was not reliably winnable from JS.
-     With `none`, the browser is never offered the touch at all — there
-     is nothing for it to claim — and js/puzzle.js does 100% of the
-     work itself: real scrolling via window.scrollBy() for a quick
-     swipe, drag-to-swap after a long press. See the long comment at
-     the top of puzzle.js for the full reasoning. */
-  touch-action: none;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
 }
 .cell:hover { filter: brightness(1.06); }
+
+/* Opt the HOME cells out of the browser's own touch handling — and only
+   the Home cells. js/puzzle.js (loaded on index.html only) then does
+   100% of the work itself: real scrolling via window.scrollBy() for a
+   quick swipe, drag-to-swap after a long press. Two in-between
+   attempts (`auto`, `pan-y`) both turned into a race with the
+   browser's compositor over who owns an ambiguous touch, and that race
+   was not reliably winnable from JS; see the long comment at the top
+   of puzzle.js for the full reasoning.
+   This used to be on the shared `.cell` rule, which also covered the
+   Works and Shop grids — pages where nothing re-implements scrolling —
+   so a phone swipe on those pages did nothing at all and the page
+   could not be scrolled. Never put `touch-action: none` on a cell
+   that isn't managed by puzzle.js. */
+#home-grid .cell { touch-action: none; }
 
 /* Mobile: forced 2 columns, each module = half the screen width.
    MUST stay below the base `.cell` rule above — same selector
@@ -230,7 +235,7 @@ body.theme-dark .placeholder-note { color: #6a6a66; border-color: #3a3a36; }
 
 /* Puzzle drag prototype (js/puzzle.js) — Home grid only for now.
    Visual states for the tile being dragged and the tile it's hovering
-   over. Note that `.cell` itself uses `touch-action: none` (see above):
+   over. Note that Home cells use `touch-action: none` (see above):
    puzzle.js handles touch scrolling by hand, so the browser is never
    offered the gesture. See the comment block at the top of puzzle.js. */
 .cell.puzzle-dragging {
