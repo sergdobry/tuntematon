@@ -159,10 +159,10 @@ const workPool = [
     "desc": "The words \"WET PAINT\" written in paint that will never dry. An unfinished piece of art that still leaves a mark.",
     "ph": "#e8e6e1",
     "gallery": [
-      "assets/images/works/wet-paint-painting/01.jpg",
-      "assets/images/works/wet-paint-painting/02.jpg"
+      "assets/images/works/wet-paint-painting/02.jpg",
+      "assets/images/works/wet-paint-painting/01.jpg"
     ],
-    "img": "assets/images/works/wet-paint-painting/01.jpg",
+    "img": "assets/images/works/wet-paint-painting/02.jpg",
     "tags": ["painting"]
   }
 ];
